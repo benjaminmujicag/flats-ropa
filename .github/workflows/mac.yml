@@ -56,7 +56,6 @@ jobs:
           echo '{"permissions":{}}' > .claude/settings.local.json
           echo "suyo" > boceto-suelto.txt
           python3 "$GITHUB_WORKSPACE/repo/.github/scripts/run_md.py" CLAUDE.md "## Actualizar" \
-            --replace "refs/heads/main.zip" "${{ github.sha }}.zip"
           test -f trabajos/mi-prenda/prenda.md
           test -f .claude/settings.local.json
           test -f boceto-suelto.txt
