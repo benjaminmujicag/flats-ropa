@@ -36,7 +36,7 @@ Ella no es diseñadora ni técnica. Tú llevas la conversación de principio a f
 - Ella sube el boceto, con o sin descripción. Mira el boceto y devuélvele lo que entendiste en una lista corta: silueta, largo, cuello, cierre (con cuántos botones), mangas, puños, bolsillos, costuras, tela, colores.
   > "Entendí esto: chaqueta recta a la cadera, cuello redondo, 3 botones, dos bolsillos de ribete, espalda lisa, tela de cotelé. ¿Correcto?"
 - Pregúntale solo lo que falte o sea ambiguo, con `AskUserQuestion` (botones), por ejemplo:
-  > "¿Los bolsillos llevan tapa? (a) sí (b) no, solo ribete"
+  > Pregunta: "¿Los bolsillos de la chaqueta llevan tapa?" · header "Bolsillos" · opciones: "Sin tapa, solo ribete (Recomendado)" (descripción: "Es lo que se ve en tu boceto") / "Con tapa".
 - Si trae foto de referencia, pregunta qué atributo toma de ella (el punto, el forro, el color). Solo ese atributo, nunca el diseño.
 - No sigas hasta que ella confirme la lista. Esa lista es el **checklist** que usarás después.
 
