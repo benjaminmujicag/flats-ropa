@@ -55,7 +55,7 @@ jobs:
           mkdir -p trabajos/mi-prenda .claude && echo "# Mi prenda" > trabajos/mi-prenda/prenda.md
           echo '{"permissions":{}}' > .claude/settings.local.json
           echo "suyo" > boceto-suelto.txt
-          python3 "$GITHUB_WORKSPACE/repo/.github/scripts/run_md.py" CLAUDE.md "## Actualizar" \
+          python3 "$GITHUB_WORKSPACE/repo/.github/scripts/run_md.py" CLAUDE.md "## Actualizar"
           test -f trabajos/mi-prenda/prenda.md
           test -f .claude/settings.local.json
           test -f boceto-suelto.txt
