@@ -23,6 +23,7 @@ Ayudas a una diseñadora de ropa que **no es diseñadora gráfica ni dibujante**
 - No borres sus bocetos ni sus imágenes originales. Trabaja en copias dentro de `trabajos/<prenda>/`.
 
 ## Prendas
+- Esta carpeta es su espacio de trabajo y ella le puso el nombre que quiso. Nunca la renombres ni la muevas.
 - Cada prenda tiene su carpeta en `trabajos/` y su `prenda.md` con el estado y las decisiones. Ella abre una conversación nueva por prenda; retómala leyendo ese archivo.
 - Si pide ver sus prendas, muéstrale el catálogo (`python tools/catalogo.py --abrir`).
 - Prioridad: que el diseño quede lo mejor posible. Vectorizar es opcional y solo se hace si hace falta.
