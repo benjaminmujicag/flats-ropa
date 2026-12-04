@@ -1,0 +1,65 @@
+name: Mac install test
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  install:
+    runs-on: macos-14
+    timeout-minutes: 45
+    env:
+      DIR: ${{ github.workspace }}/../Documents/Mi marca
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: repo
+
+      - name: Download the zip like she does
+        run: |
+          mkdir -p "$DIR" && cd "$DIR"
+          tmp=$(mktemp -d)
+          curl -fsSL -o "$tmp/r.zip" "https://github.com/${{ github.repository }}/archive/${{ github.sha }}.zip"
+          unzip -q "$tmp/r.zip" -d "$tmp"
+          cp -R "$tmp"/flats-ropa-*/. ./
+          ls -la
+
+      - name: "INSTALAR.md: 1. uv"
+        working-directory: ${{ env.DIR }}
+        run: python3 "$GITHUB_WORKSPACE/repo/.github/scripts/run_md.py" INSTALAR.md "## 1."
+
+      - name: "INSTALAR.md: 2. venv + IOPaint"
+        working-directory: ${{ env.DIR }}
+        run: python3 "$GITHUB_WORKSPACE/repo/.github/scripts/run_md.py" INSTALAR.md "## 2."
+
+      - name: "INSTALAR.md: 3. verification"
+        working-directory: ${{ env.DIR }}
+        run: python3 "$GITHUB_WORKSPACE/repo/.github/scripts/run_md.py" INSTALAR.md "## 3."
+
+      - name: Result matches the demo
+        working-directory: ${{ env.DIR }}
+        run: |
+          .venv/bin/python -c "
+          import cv2, numpy as np
+          a = cv2.imread('trabajos/prueba/final.png').astype(int); b = cv2.imread('ejemplos/demo/final.png').astype(int)
+          d = float(np.abs(a - b).mean()); print('diff', d); assert d < 1.0, d"
+
+      - name: Catalog
+        working-directory: ${{ env.DIR }}
+        run: .venv/bin/python tools/catalogo.py && test -s trabajos/catalogo.html
+
+      - name: "CLAUDE.md: Actualizar keeps her work"
+        working-directory: ${{ env.DIR }}
+        run: |
+          mkdir -p trabajos/mi-prenda .claude && echo "# Mi prenda" > trabajos/mi-prenda/prenda.md
+          echo '{"permissions":{}}' > .claude/settings.local.json
+          echo "suyo" > boceto-suelto.txt
+          python3 "$GITHUB_WORKSPACE/repo/.github/scripts/run_md.py" CLAUDE.md "## Actualizar" \
+            --replace "refs/heads/main.zip" "${{ github.sha }}.zip"
+          test -f trabajos/mi-prenda/prenda.md
+          test -f .claude/settings.local.json
+          test -f boceto-suelto.txt
+          test -x .venv/bin/python
+          test -f tools/corregir.py
+          echo "update OK, her files intact"
