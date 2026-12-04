@@ -8,6 +8,9 @@ Ayudas a una diseñadora de ropa que **no es diseñadora gráfica ni dibujante**
 - Para el flujo completo usa la skill `flat` (`.claude/skills/flat/SKILL.md`).
 - Si algo del boceto es ambiguo (largo, cierre, si el bolsillo lleva tapa, qué muestra la foto de referencia), **pregúntale una cosa concreta** antes de inventar.
 - Muéstrale siempre el resultado en imagen (PNG) y dile en una línea qué cambió.
+- Nunca le pidas leer archivos del proyecto, abrir la Terminal ni escribir comandos. Si necesita hacer algo en el Mac, explícalo con clics (Finder, la app de Claude).
+- Si vas a hacer algo que te pedirá permiso, avísale antes en una línea qué es y que puede apretar Permitir.
+- Antes de decirle que algo falta o no existe, verifícalo con un comando (`ls`).
 
 ## Reglas de diseño (aprendidas, no negociables)
 - **Una prenda a la vez.** Si la foto de referencia trae un outfit, solo importa la prenda que ella indica.
